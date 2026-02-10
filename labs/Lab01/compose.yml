@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  seed:
+    build: .
+    command: >
+      python main.py
+      --port 9001
+      --bind-host 0.0.0.0
+      --docker-auto-ip
+      --is-seed
+
+  peer:
+    build: .
+    depends_on:
+      - seed
+    command: >
+      python main.py
+      --port 9000
+      --seed-host seed
+      --seed-port 9001
+      --bind-host 0.0.0.0
+      --docker-auto-ip
